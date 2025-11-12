@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}EwhaMarket{% endblock title %}</title>
+
+  <!-- CSS -->
+   <style>
+    body{
+      overflow-y: scroll;
+    }
+   </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='navbar.css') }}">
+  <script src="{{ url_for('static', filename='main.js') }}" defer></script>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="navbar__logo">
+      <a href="{{ url_for('hello') }}">
+          <img src="{{ url_for('static', filename='logo.png') }}" alt="EWHA MARKET">
+      </a>
+    </div>
+    <ul class="navbar__menu">
+      {% if session['id']%}
+      <a href="/logout"><b>{{session['id']}} 님   반값습니다!   </b>logout</a>
+      {% else%}
+      <a href="{{ url_for('view_pg8_login') }}">Login</a>
+      {% endif%}
+      <a href="{{ url_for('view_pg2_상품전체조회화면') }}">List</a>
+      <a href="{{ url_for('view_pg5_상품리뷰전체조회화면r') }}">Review</a>
+      <a href="{{ url_for('view_pg1_product_register') }}">Register Items</a>
+      <a href="{{ url_for('view_pg4_register_review') }}">Register Reviews</a>
+    </ul>
+  </nav>
+
+  <section>
+    {% block section %}
+    {% endblock section %}
+  </section>
+</body>
+</html>

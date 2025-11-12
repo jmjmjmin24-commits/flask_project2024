@@ -1,0 +1,43 @@
+{% extends "index.html" %}
+{% block section %}
+<main>
+  <h1>상품 등록 결과</h1>
+  {% if img_path %}
+    <img src="{{ url_for('static', filename='images/'~ data.image) }}" 
+    style="width:200px; height:auto;">  
+  {% endif %}
+
+  <p>판매자: {{ data.sID }}</p>
+  <p>상품명: {{ data.iname }}</p>
+  <p>가격: {{ data.price }}</p>
+  <p>설명: {{ data.description }}</p>
+  <p>카테고리: {{ data.category }}</p>
+
+  <p>
+    상품 상태:
+    {% if data.status == "s-1" %}
+      새제품
+    {% elif data.status == "s-2" %}
+      하자 없음
+    {% elif data.status == "s-3" %}
+      사용감 있음
+    {% elif data.status == "s-4" %}
+      하자 있음
+    {% endif %}
+  </p>
+
+  <p>
+    신용카드 결제:
+    {% if data.creditcard == "yes" %}
+      가능
+    {% else %}
+      불가능
+    {% endif %}
+  </p>
+
+  <p>연락처: {{ data.email }} / {{ data.phone }}</p>
+  <p>주소: {{ data.addr }}</p>
+
+  <a href="{{ url_for('view_pg1_product_register') }}">← 다시 등록하기</a>
+</main>
+{% endblock section %}
